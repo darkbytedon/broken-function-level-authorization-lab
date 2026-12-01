@@ -61,3 +61,64 @@ After implementing session-based authentication and server-side role checks, una
 This exercise improved my practical understanding of authentication, authorization, role-based access control, session management, API security testing, and BFLA remediation.
 
 **Day 19 status: Practical investigation and six security checks completed.**
+
+## 8. Reproducible Portfolio Assessment
+
+A separate intentionally vulnerable Flask application was created at:
+
+`vulnerable-demo/app.py`
+
+It exposes the administrative endpoint:
+
+`POST /api/admin/create-user`
+
+The demonstration does not perform authentication or administrative role verification before executing the user-creation function.
+
+The original corrected application remains in `app.py`.
+
+The available Git history contains only the completed remediation commit. The vulnerable demonstration is therefore documented as a separate educational reproduction, not as a recovered historical version of the original application.
+
+## 9. Automated Security Assessment
+
+Seven automated tests were executed using Python unittest.
+
+Results:
+
+| Security scenario | Expected status |
+|---|---:|
+| Unauthenticated vulnerable request | 201 |
+| Unauthenticated corrected request | 401 |
+| Normal user attempts administration | 403 |
+| Support user attempts administration | 403 |
+| Administrator creates user | 201 |
+| Incorrect administrator password | 401 |
+| Administrative access after logout | 401 |
+
+**Result: 7/7 tests passed.**
+
+Captured evidence:
+
+`evidence/bfla-assessment-tests.txt`
+
+The tests verify the specific authorization behaviours exercised. They do not constitute a complete penetration test.
+
+## 10. Additional Security Limitations
+
+The corrected application uses in-memory user storage and Flask's default signed client-side sessions.
+
+Additional production considerations include:
+
+- Server-side session storage and session revocation.
+- CSRF protection for state-changing requests.
+- Strong secret management.
+- HTTPS and appropriate cookie configuration.
+- Persistent user storage.
+- Production-grade application hosting.
+
+## 11. Final Assessment Conclusion
+
+The BFLA investigation demonstrates how an administrative API function can be invoked without proper authorization.
+
+The separate vulnerable implementation reproduces this behaviour, while the corrected application enforces authentication and server-side role checks.
+
+Seven automated tests passed, providing reproducible evidence of the tested authorization controls.

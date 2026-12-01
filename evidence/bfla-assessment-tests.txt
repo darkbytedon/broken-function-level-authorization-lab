@@ -1,0 +1,12 @@
+test_admin_can_create_user (test_bfla_assessment.BFLAAssessmentTests.test_admin_can_create_user) ... ok
+test_incorrect_password_is_rejected (test_bfla_assessment.BFLAAssessmentTests.test_incorrect_password_is_rejected) ... ok
+test_logout_prevents_further_admin_access (test_bfla_assessment.BFLAAssessmentTests.test_logout_prevents_further_admin_access) ... ok
+test_normal_user_is_forbidden (test_bfla_assessment.BFLAAssessmentTests.test_normal_user_is_forbidden) ... ok
+test_remediated_endpoint_requires_authentication (test_bfla_assessment.BFLAAssessmentTests.test_remediated_endpoint_requires_authentication) ... ok
+test_support_user_is_forbidden (test_bfla_assessment.BFLAAssessmentTests.test_support_user_is_forbidden) ... ok
+test_vulnerable_endpoint_allows_unauthenticated_creation (test_bfla_assessment.BFLAAssessmentTests.test_vulnerable_endpoint_allows_unauthenticated_creation) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.497s
+
+OK
